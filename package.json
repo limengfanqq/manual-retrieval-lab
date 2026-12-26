@@ -1,0 +1,11 @@
+{
+  "name": "manual-retrieval-lab",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test engine/engine.test.mjs",
+    "audit": "node engine/audit.mjs",
+    "build": "node build.cjs"
+  },
+  "devDependencies": { "esbuild": "0.28.1" }
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="让两套检索规则做同一套售后考题。逐条查看出处，量出旧版误引和无答案时的误召回。">
+<meta name="theme-color" content="#112e35">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>售后手册检索对照实验 · 28 题</title>
+<link rel="icon" href="lamp.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./layout.css">
+<script defer src="./lab.js"></script>
+</head>
+<body>
+<header>
+<div class="wrap">
+<nav>
+<a class="brand" href="./"><svg aria-hidden="true" viewBox="0 0 30 30"><path d="M5 7V3l10 2 10-2v4M4 10l11 2 11-2v14l-11 2-11-2zM15 12v14M10 15l5 .8 5-.8"/></svg>检索实验室</a>
+<div class="navlinks"><button id="method">评测方法</button><button id="download"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 15v5h16v-5"/></svg>导出结果</button></div>
+</nav>
+<div class="intro">
+<div class="headline">
+<div class="technical"><b>01</b> 售后手册 <i></i> 模拟数据</div>
+<h1>型号对了，<wbr>手册版本呢？</h1>
+<p>当新版和旧版同时留在知识库里，客服会拿到哪条依据？<br>用同一批问题比较两种检索方法，检查每一次误引和漏检。</p>
+</div>
+<div class="art"><img src="./lamp.svg" alt="HL-60 露营灯的示意图" width="300" height="196"></div>
+</div>
+</div></header>
+<main class="wrap">
+<section class="scoring" aria-label="检索指标">
+<div class="switch-row"><div class="switch" id="split"><button data-split="holdout">留出集 · 16 题</button><button data-split="dev">开发集 · 12 题</button></div><div class="legend"><span>字符检索</span><span>加型号和版本筛选</span></div></div>
+<div id="metrics"></div>
+<div class="conclusion"><span id="note" aria-live="polite"></span><button id="tune">调整阈值 <span>↗</span></button></div>
+<div id="tuner" hidden>
+<p>把最低相似度调高，返回的条款会减少。以下改动只用于探索，不作为重新验证的结果。</p>
+<div class="adjust"><label>字符检索 <output id="baseVal" for="baseR"></output><input type="range" id="baseR" min="0" max="1" step="0.01"></label>
+<label>加型号和版本筛选 <output id="filterVal" for="filterR"></output><input type="range" id="filterR" min="0" max="1" step="0.01"></label>
+<button id="match">使用相同阈值</button><button id="reset">还原</button></div>
+</div>
+</section>
+<div class="examplebar"><h2>逐题核对 <span id="count"></span></h2><div class="quick"><span>默认示例</span><button data-example="H06">引用旧版</button><button data-example="H14">无依据仍返回</button><button data-example="H09">两边都漏检</button></div></div>
+<div class="bench">
+<aside class="pick"><div class="headrow"><label for="type">筛选</label><select id="type"><option value="all">全部问题</option><option value="better">筛选后改对</option><option value="worse">筛选后改错</option><option value="wrong">筛选后仍有错</option><option value="missing">手册无答案</option></select></div><div id="items"></div></aside>
+<article id="detail" aria-live="polite" tabindex="-1"></article>
+</div>
+<section id="manualBox"><button id="manualToggle" aria-expanded="false" aria-controls="manual">翻阅 24 条原文 <span>＋</span></button>
+<div hidden id="manual"><label for="product">选择型号</label><select id="product"><option>HL-20</option><option>HL-30</option><option>HL-60</option></select><div id="articles"></div></div>
+</section>
+<footer>
+<p>案例、手册与程序由 OpenAI Codex 辅助制作。虚构的海岛灯具厂只用于演示。<br>这是条款检索实验，未评估模型生成的回复。问题仅在当前浏览器内计算。</p>
+<div><a id="source" href="./source.zip" download>下载可复跑样例</a><a href="https://github.com/limengfanqq/manual-retrieval-lab/issues" target="_blank" rel="noopener noreferrer">讨论检索问题 ↗</a></div>
+</footer>
+</main>
+<dialog id="how" aria-labelledby="guide"><div class="dtop"><h2 id="guide">评测方法</h2><button id="close" aria-label="关闭">×</button></div>
+<h3>01　先选阈值，再看留出题</h3>
+<p>24 条虚构手册覆盖 3 个型号，每个型号有 2 个版本。12 道开发题用来分别确定阈值。16 道留出题只用于检查表现，其中 HL-60 的问题只在这一组出现。两套方法都可以检索全部型号的手册。</p>
+<h3>02　两种方法共享同一套字符评分</h3>
+<p>按单字做 TF-IDF 余弦相似度排序。基线在全部条款中查找。另一种方法先限定型号和版本，省略版本时选现行版。型号缺失或有歧义时不返回条款。两种方法均只保留达到阈值的前三条。</p>
+<p id="tuneNote"></p>
+<h3>03　分别看命中与误召回</h3>
+<p>首条命中与前三命中只统计有答案的题。误召回指手册无答案却返回任意条款，越少越好。总体判对要求首条命中，或在手册无答案时返回空列表。相似度不等于答对的概率。</p>
+<h3>04　哪些结论还不能下</h3>
+<p>两种方法默认阈值不同。可以点「调整阈值」再选「使用相同阈值」，查看单纯缩小检索范围的变化。题量小，题目和手册由同一项目编写，不能据此估算客户实际准确率。对照后调整了策略，需要另找新题验证。</p>
+<button id="understood">返回实验</button></dialog>
+<noscript>请启用 JavaScript 以在本机计算检索结果。</noscript>
+</body></html>

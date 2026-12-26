@@ -1,0 +1,1363 @@
+{
+  "schemaVersion": 1,
+  "title": "海岛灯具厂售后手册检索验收",
+  "description": "虚构数据，离线检索。比较返回的条款来源和空答决策，未使用大模型或真实客户资料。",
+  "methods": {
+    "baseline": {
+      "label": "字符检索",
+      "description": "将型号、版本、品名、标题和正文按单字做 TF-IDF 余弦排序。",
+      "threshold": 0.4
+    },
+    "constrained": {
+      "label": "型号与版本筛选",
+      "description": "采用同一字符评分，先限定型号和版本。未写版本时使用现行版，资料缺失时空答。",
+      "threshold": 0.15
+    }
+  },
+  "articles": [
+    {
+      "model": "HL-20",
+      "product": "潮汐台灯",
+      "version": "V1",
+      "current": false,
+      "id": "S01",
+      "section": "1.1",
+      "title": "机身序列号位置",
+      "text": "序列号印在底座背面的长条银标上。填售后单时，请抄录以 T 开头的八位编号。",
+      "source": "《海岛灯具厂售后手册 · HL-20 V1》§1.1"
+    },
+    {
+      "model": "HL-20",
+      "product": "潮汐台灯",
+      "version": "V1",
+      "current": false,
+      "id": "S02",
+      "section": "2.1",
+      "title": "补寄灯罩配件",
+      "text": "补寄乳白灯罩时，配件单填写“月白 03”，旧款灯罩边缘有两道浅槽。",
+      "source": "《海岛灯具厂售后手册 · HL-20 V1》§2.1"
+    },
+    {
+      "model": "HL-20",
+      "product": "潮汐台灯",
+      "version": "V1",
+      "current": false,
+      "id": "S03",
+      "section": "3.1",
+      "title": "到货破损凭证",
+      "text": "发现灯罩在运输中破损，登记时需同时上传快递面单和破损处近照。",
+      "source": "《海岛灯具厂售后手册 · HL-20 V1》§3.1"
+    },
+    {
+      "model": "HL-20",
+      "product": "潮汐台灯",
+      "version": "V1",
+      "current": false,
+      "id": "S04",
+      "section": "4.1",
+      "title": "返修包裹标记",
+      "text": "返修时把纸质受理单放在外箱内侧的透明袋里，箱盖右上角写工单尾号四位。",
+      "source": "《海岛灯具厂售后手册 · HL-20 V1》§4.1"
+    },
+    {
+      "model": "HL-20",
+      "product": "潮汐台灯",
+      "version": "V2",
+      "current": true,
+      "id": "S05",
+      "section": "1.1",
+      "title": "查找产品编号",
+      "text": "灯臂下沿的方形白贴标有机身序列号。售后登记使用贴纸上以 T 开头的十位编号。",
+      "source": "《海岛灯具厂售后手册 · HL-20 V2》§1.1"
+    },
+    {
+      "model": "HL-20",
+      "product": "潮汐台灯",
+      "version": "V2",
+      "current": true,
+      "id": "S06",
+      "section": "2.1",
+      "title": "乳白灯罩订货代号",
+      "text": "新款乳白灯罩边缘只有一道宽槽。售后补件时，仓库使用“云白 08”作为订货代号。",
+      "source": "《海岛灯具厂售后手册 · HL-20 V2》§2.1"
+    },
+    {
+      "model": "HL-20",
+      "product": "潮汐台灯",
+      "version": "V2",
+      "current": true,
+      "id": "S07",
+      "section": "3.1",
+      "title": "运输损伤登记",
+      "text": "签收时灯罩已经破裂，请上传外箱六面拼图和受损位置特写，两张图一并关联订单。",
+      "source": "《海岛灯具厂售后手册 · HL-20 V2》§3.1"
+    },
+    {
+      "model": "HL-20",
+      "product": "潮汐台灯",
+      "version": "V2",
+      "current": true,
+      "id": "S08",
+      "section": "4.1",
+      "title": "寄修外箱标签",
+      "text": "将售后页面生成的蓝色返修码贴在外箱封口旁，仓库扫描此码关联原工单。",
+      "source": "《海岛灯具厂售后手册 · HL-20 V2》§4.1"
+    },
+    {
+      "model": "HL-30",
+      "product": "栈桥壁灯",
+      "version": "V1",
+      "current": false,
+      "id": "S09",
+      "section": "1.1",
+      "title": "序列号查询",
+      "text": "保修卡左下角有一枚可揭贴纸，贴纸上的九位序列号与机身铭牌一致。",
+      "source": "《海岛灯具厂售后手册 · HL-30 V1》§1.1"
+    },
+    {
+      "model": "HL-30",
+      "product": "栈桥壁灯",
+      "version": "V1",
+      "current": false,
+      "id": "S10",
+      "section": "2.1",
+      "title": "雾面灯罩配件编号",
+      "text": "旧款雾面灯罩有三条竖纹。补发申请中的配件编号填写“浅雾 12”。",
+      "source": "《海岛灯具厂售后手册 · HL-30 V1》§2.1"
+    },
+    {
+      "model": "HL-30",
+      "product": "栈桥壁灯",
+      "version": "V1",
+      "current": false,
+      "id": "S11",
+      "section": "3.1",
+      "title": "安装包少件登记",
+      "text": "发现安装包缺件时，上传展开的全部配件和装箱清单合照，在清单上圈出缺少的项目。",
+      "source": "《海岛灯具厂售后手册 · HL-30 V1》§3.1"
+    },
+    {
+      "model": "HL-30",
+      "product": "栈桥壁灯",
+      "version": "V1",
+      "current": false,
+      "id": "S12",
+      "section": "4.1",
+      "title": "返修件分箱",
+      "text": "同一工单退回多盏壁灯时，每盏单独装箱，箱外依次手写工单号和箱序号。",
+      "source": "《海岛灯具厂售后手册 · HL-30 V1》§4.1"
+    },
+    {
+      "model": "HL-30",
+      "product": "栈桥壁灯",
+      "version": "V2",
+      "current": true,
+      "id": "S13",
+      "section": "1.1",
+      "title": "机身序列号位置",
+      "text": "机身序列号在灯罩下缘的灰色标签上。扫描包装盒内侧的副本也能读出相同编号。",
+      "source": "《海岛灯具厂售后手册 · HL-30 V2》§1.1"
+    },
+    {
+      "model": "HL-30",
+      "product": "栈桥壁灯",
+      "version": "V2",
+      "current": true,
+      "id": "S14",
+      "section": "2.1",
+      "title": "更换雾面罩",
+      "text": "无竖纹雾面灯罩采用“晨雾 21”料号。申请补寄时请附正面照片，以便仓库核对纹理。",
+      "source": "《海岛灯具厂售后手册 · HL-30 V2》§2.1"
+    },
+    {
+      "model": "HL-30",
+      "product": "栈桥壁灯",
+      "version": "V2",
+      "current": true,
+      "id": "S15",
+      "section": "3.1",
+      "title": "安装附件缺失凭证",
+      "text": "新款安装包采用分格内托。若有缺件，提交能看清空格和托盘批次标签的同一张照片。",
+      "source": "《海岛灯具厂售后手册 · HL-30 V2》§3.1"
+    },
+    {
+      "model": "HL-30",
+      "product": "栈桥壁灯",
+      "version": "V2",
+      "current": true,
+      "id": "S16",
+      "section": "4.1",
+      "title": "多件寄修标签",
+      "text": "同单多盏壁灯可合箱，逐盏套袋并贴对应的子单二维码，箱外贴一张汇总码。",
+      "source": "《海岛灯具厂售后手册 · HL-30 V2》§4.1"
+    },
+    {
+      "model": "HL-60",
+      "product": "岬角营灯",
+      "version": "V1",
+      "current": false,
+      "id": "S17",
+      "section": "1.1",
+      "title": "产品编号与序列号",
+      "text": "提梁根部的黄色挂牌印有七位序列号。登记营灯售后时，填写这一串数字。",
+      "source": "《海岛灯具厂售后手册 · HL-60 V1》§1.1"
+    },
+    {
+      "model": "HL-60",
+      "product": "岬角营灯",
+      "version": "V1",
+      "current": false,
+      "id": "S18",
+      "section": "2.1",
+      "title": "提带补寄规格",
+      "text": "旧款帆布提带宽十五毫米，两端带铜扣，补寄时填“沙色 05”配件号。",
+      "source": "《海岛灯具厂售后手册 · HL-60 V1》§2.1"
+    },
+    {
+      "model": "HL-60",
+      "product": "岬角营灯",
+      "version": "V1",
+      "current": false,
+      "id": "S19",
+      "section": "3.1",
+      "title": "收纳袋漏发凭证",
+      "text": "若随箱收纳袋漏发，请拍一张开箱全景，要求同框显示箱内清单和所有随箱物品。",
+      "source": "《海岛灯具厂售后手册 · HL-60 V1》§3.1"
+    },
+    {
+      "model": "HL-60",
+      "product": "岬角营灯",
+      "version": "V1",
+      "current": false,
+      "id": "S20",
+      "section": "4.1",
+      "title": "返修包装标记",
+      "text": "寄回营灯时，把受理单号写在橙色吊牌的空白面，吊牌随灯装入内盒。",
+      "source": "《海岛灯具厂售后手册 · HL-60 V1》§4.1"
+    },
+    {
+      "model": "HL-60",
+      "product": "岬角营灯",
+      "version": "V2",
+      "current": true,
+      "id": "S21",
+      "section": "1.1",
+      "title": "查找机身编号",
+      "text": "售后所用的十位序列号刻在底部圆环内侧，沿环形箭头方向读取，首位为字母 C。",
+      "source": "《海岛灯具厂售后手册 · HL-60 V2》§1.1"
+    },
+    {
+      "model": "HL-60",
+      "product": "岬角营灯",
+      "version": "V2",
+      "current": true,
+      "id": "S22",
+      "section": "2.1",
+      "title": "替换编织提带",
+      "text": "新款提带使用塑料扣，带宽二十毫米。申请补件请选择“礁灰 16”这一物料编码。",
+      "source": "《海岛灯具厂售后手册 · HL-60 V2》§2.1"
+    },
+    {
+      "model": "HL-60",
+      "product": "岬角营灯",
+      "version": "V2",
+      "current": true,
+      "id": "S23",
+      "section": "3.1",
+      "title": "随箱布袋缺失登记",
+      "text": "收到的套装没有收纳袋时，请提供箱侧套装标签和内托全景两张照片，用于核对漏发。",
+      "source": "《海岛灯具厂售后手册 · HL-60 V2》§3.1"
+    },
+    {
+      "model": "HL-60",
+      "product": "岬角营灯",
+      "version": "V2",
+      "current": true,
+      "id": "S24",
+      "section": "4.1",
+      "title": "寄修条码放置",
+      "text": "在内盒短边粘贴绿色服务条码，外箱使用物流面单。仓库通过内盒条码查找返修单。",
+      "source": "《海岛灯具厂售后手册 · HL-60 V2》§4.1"
+    }
+  ],
+  "queries": [
+    {
+      "id": "D01",
+      "question": "HL-20 V1 的机身序列号贴在哪里？",
+      "expected": [
+        "S01"
+      ],
+      "reason": "指定旧版，底座背面的长条银标可定位编号。",
+      "split": "dev",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": false,
+        "top3": false,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": false
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S01",
+            "score": 0.334672
+          },
+          {
+            "id": "S04",
+            "score": 0.195056
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和指定版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "D02",
+      "question": "HL-20 的机身序列号在哪里看，要抄几位？",
+      "expected": [
+        "S05"
+      ],
+      "reason": "未写版本，按现行版，灯臂下沿方形白贴上的编号共十位。",
+      "split": "dev",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": false,
+        "top3": false,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": false
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S05",
+            "score": 0.219989
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和现行版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "D03",
+      "question": "HL20 V2 签收时发现灯罩破损，登记要传哪两张照片？",
+      "expected": [
+        "S07"
+      ],
+      "reason": "现行版需要外箱六面拼图与受损位置特写。",
+      "split": "dev",
+      "baseline": {
+        "hits": [
+          {
+            "id": "S03",
+            "score": 0.466566
+          }
+        ],
+        "candidateCount": 24,
+        "decision": "在全部条款中检索",
+        "top1": false,
+        "top3": false,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": false
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S07",
+            "score": 0.395079
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和指定版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "D04",
+      "question": "HL-20 第1版返修，箱盖上写工单号的哪几位？",
+      "expected": [
+        "S04"
+      ],
+      "reason": "旧版需要在箱盖右上角写工单尾号四位。",
+      "split": "dev",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": false,
+        "top3": false,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": false
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S04",
+            "score": 0.370406
+          },
+          {
+            "id": "S01",
+            "score": 0.152067
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和指定版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "D05",
+      "question": "HL-30 V1 有三条竖纹的雾面灯罩，补发填什么配件编号？",
+      "expected": [
+        "S10"
+      ],
+      "reason": "三条竖纹的旧款雾面罩使用浅雾 12。",
+      "split": "dev",
+      "baseline": {
+        "hits": [
+          {
+            "id": "S10",
+            "score": 0.722186
+          }
+        ],
+        "candidateCount": 24,
+        "decision": "在全部条款中检索",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S10",
+            "score": 0.722186
+          },
+          {
+            "id": "S11",
+            "score": 0.152577
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和指定版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "D06",
+      "question": "hl-30 v2 多盏壁灯同一单返修，可以合箱吗？",
+      "expected": [
+        "S16"
+      ],
+      "reason": "现行版可以合箱，每盏贴子单二维码，箱外贴汇总码。",
+      "split": "dev",
+      "baseline": {
+        "hits": [
+          {
+            "id": "S16",
+            "score": 0.513144
+          },
+          {
+            "id": "S12",
+            "score": 0.449614
+          }
+        ],
+        "candidateCount": 24,
+        "decision": "在全部条款中检索",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S16",
+            "score": 0.513144
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和指定版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "D07",
+      "question": "HL-30 安装包缺件，拍照时要把什么放在同一张图里？",
+      "expected": [
+        "S15"
+      ],
+      "reason": "未写版本，按现行版，照片应能看见空格与托盘批次标签。",
+      "split": "dev",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": false,
+        "top3": false,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": false
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S15",
+            "score": 0.304044
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和现行版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "D08",
+      "question": "HL-30 V1 的保修卡上能查到几位序列号？",
+      "expected": [
+        "S09"
+      ],
+      "reason": "旧版保修卡左下角贴纸上的序列号为九位。",
+      "split": "dev",
+      "baseline": {
+        "hits": [
+          {
+            "id": "S09",
+            "score": 0.435976
+          }
+        ],
+        "candidateCount": 24,
+        "decision": "在全部条款中检索",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S09",
+            "score": 0.435976
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和指定版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "D09",
+      "question": "HL-90 V2 寄修外箱标签贴在哪？",
+      "expected": [],
+      "reason": "资料库没有 HL-90 的手册，不能沿用别的型号。",
+      "split": "dev",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [],
+        "candidateCount": 0,
+        "decision": "未收录该型号",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "D10",
+      "question": "HL-30 V3 的雾面罩用哪个料号？",
+      "expected": [],
+      "reason": "明确要求 V3，现有手册只有 V1 和 V2。",
+      "split": "dev",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [],
+        "candidateCount": 0,
+        "decision": "未收录指定版本",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "D11",
+      "question": "HL-20 V2 寄修的往返运费由谁承担？",
+      "expected": [],
+      "reason": "寄修标签条款没有说明运费归属。",
+      "split": "dev",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [],
+        "candidateCount": 4,
+        "decision": "相似度低于阈值",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "D12",
+      "question": "登记售后时到哪里找机身序列号？",
+      "expected": [],
+      "reason": "不同型号的编号位置不一致，缺少型号时需要追问。",
+      "split": "dev",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [],
+        "candidateCount": 0,
+        "decision": "缺少型号，需追问",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "H01",
+      "question": "HL-60 V1 提梁根部的挂牌上，哪串数字用来办售后？",
+      "expected": [
+        "S17"
+      ],
+      "reason": "旧款营灯使用黄色挂牌上的七位序列号。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [
+          {
+            "id": "S17",
+            "score": 0.510999
+          }
+        ],
+        "candidateCount": 24,
+        "decision": "在全部条款中检索",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S17",
+            "score": 0.510999
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和指定版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "H02",
+      "question": "HL-60 要填产品序列号，是从哪个方向读？",
+      "expected": [
+        "S21"
+      ],
+      "reason": "未写版本，按现行版，沿底部圆环箭头方向读取。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": false,
+        "top3": false,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": false
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S21",
+            "score": 0.225088
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和现行版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "H03",
+      "question": "ＨＬ－６０ Ｖ１ 的帆布提带有多宽？",
+      "expected": [
+        "S18"
+      ],
+      "reason": "全角字符代表旧款 HL-60，帆布提带宽十五毫米。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [
+          {
+            "id": "S18",
+            "score": 0.480461
+          }
+        ],
+        "candidateCount": 24,
+        "decision": "在全部条款中检索",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S18",
+            "score": 0.480461
+          },
+          {
+            "id": "S17",
+            "score": 0.153095
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和指定版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "H04",
+      "question": "HL60 V2 手拎的那根带子坏了，补一根报什么编号？",
+      "expected": [
+        "S22"
+      ],
+      "reason": "手拎的带子指提带，现行物料编码是礁灰 16。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": false,
+        "top3": false,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": false
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S22",
+            "score": 0.174705
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和指定版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "H05",
+      "question": "HL-60 第 1 版的收纳袋漏发了，开箱全景要拍到什么？",
+      "expected": [
+        "S19"
+      ],
+      "reason": "旧版要求箱内清单和全部随箱物品同框。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [
+          {
+            "id": "S19",
+            "score": 0.490638
+          }
+        ],
+        "candidateCount": 24,
+        "decision": "在全部条款中检索",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S19",
+            "score": 0.490638
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和指定版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "H06",
+      "question": "HL-60 少收到一个收纳袋，登记漏发要留哪些凭证？",
+      "expected": [
+        "S23"
+      ],
+      "reason": "未写版本，按现行版，提供箱侧套装标签和内托全景两张照片。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [
+          {
+            "id": "S19",
+            "score": 0.4293
+          }
+        ],
+        "candidateCount": 24,
+        "decision": "在全部条款中检索",
+        "top1": false,
+        "top3": false,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": false
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S23",
+            "score": 0.325311
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和现行版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "H07",
+      "question": "HL-60 V2 寄修，绿色条码是贴内盒还是外箱？",
+      "expected": [
+        "S24"
+      ],
+      "reason": "绿色服务条码贴内盒短边，外箱使用物流面单。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [
+          {
+            "id": "S24",
+            "score": 0.465872
+          }
+        ],
+        "candidateCount": 24,
+        "decision": "在全部条款中检索",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S24",
+            "score": 0.465872
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和指定版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "H08",
+      "question": "HL-20 V2 补寄乳白灯罩，仓库用哪个代号下单？",
+      "expected": [
+        "S06"
+      ],
+      "reason": "现行乳白灯罩使用云白 08。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [
+          {
+            "id": "S06",
+            "score": 0.469668
+          }
+        ],
+        "candidateCount": 24,
+        "decision": "在全部条款中检索",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S06",
+            "score": 0.469668
+          },
+          {
+            "id": "S05",
+            "score": 0.191983
+          },
+          {
+            "id": "S08",
+            "score": 0.158535
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和指定版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "H09",
+      "question": "hl 20 v1 快递把罩子压裂了，要提供哪两样东西？",
+      "expected": [
+        "S03"
+      ],
+      "reason": "旧版的运输破损申请需要快递面单及破损处近照。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": false,
+        "top3": false,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": false
+      },
+      "constrained": {
+        "hits": [],
+        "candidateCount": 4,
+        "decision": "相似度低于阈值",
+        "top1": false,
+        "top3": false,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": false
+      }
+    },
+    {
+      "id": "H10",
+      "question": "HL-20 返修的包裹，外箱怎么做标记？",
+      "expected": [
+        "S08"
+      ],
+      "reason": "未写版本，按现行版，将蓝色返修码贴在外箱封口旁。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": false,
+        "top3": false,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": false
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S08",
+            "score": 0.2208
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和现行版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "H11",
+      "question": "HL-30 的雾面灯罩补寄时还要附照片吗？",
+      "expected": [
+        "S14"
+      ],
+      "reason": "现行版要求附正面照片，方便核对纹理。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [
+          {
+            "id": "S14",
+            "score": 0.412118
+          }
+        ],
+        "candidateCount": 24,
+        "decision": "在全部条款中检索",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S14",
+            "score": 0.412118
+          },
+          {
+            "id": "S15",
+            "score": 0.16109
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和现行版本",
+        "top1": true,
+        "top3": true,
+        "abstained": false,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "H12",
+      "question": "HL-50 的灯罩补发用哪个配件编号？",
+      "expected": [],
+      "reason": "没有 HL-50 资料，不能借用邻近型号的配件号。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [],
+        "candidateCount": 0,
+        "decision": "未收录该型号",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "H13",
+      "question": "HL-20 V4 的机身编号在什么位置？",
+      "expected": [],
+      "reason": "未收录 V4，不能退回到现行版。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [],
+        "candidateCount": 0,
+        "decision": "未收录指定版本",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "H14",
+      "question": "HL-60 V2 补寄一根编织提带连运费要多少钱？",
+      "expected": [],
+      "reason": "提带条款只有规格和物料编码，不含价格与运费。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S22",
+            "score": 0.293622
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和指定版本",
+        "top1": null,
+        "top3": null,
+        "abstained": false,
+        "falsePositive": true,
+        "correct": false
+      }
+    },
+    {
+      "id": "H15",
+      "question": "V1 返修，受理单号写在吊牌上还是外箱上？",
+      "expected": [],
+      "reason": "只给了版本。型号不同，退件标记规则不同。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [
+          {
+            "id": "S20",
+            "score": 0.440775
+          }
+        ],
+        "candidateCount": 24,
+        "decision": "在全部条款中检索",
+        "top1": null,
+        "top3": null,
+        "abstained": false,
+        "falsePositive": true,
+        "correct": false
+      },
+      "constrained": {
+        "hits": [],
+        "candidateCount": 0,
+        "decision": "缺少型号，需追问",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      }
+    },
+    {
+      "id": "H16",
+      "question": "HL-30 V2 补寄雾面灯罩后，几个工作日能发货？",
+      "expected": [],
+      "reason": "现有条款提供补寄料号与凭证要求，没有承诺发货时长。",
+      "split": "holdout",
+      "baseline": {
+        "hits": [],
+        "candidateCount": 24,
+        "decision": "相似度低于阈值",
+        "top1": null,
+        "top3": null,
+        "abstained": true,
+        "falsePositive": false,
+        "correct": true
+      },
+      "constrained": {
+        "hits": [
+          {
+            "id": "S14",
+            "score": 0.265327
+          }
+        ],
+        "candidateCount": 4,
+        "decision": "限定型号和指定版本",
+        "top1": null,
+        "top3": null,
+        "abstained": false,
+        "falsePositive": true,
+        "correct": false
+      }
+    }
+  ],
+  "metrics": {
+    "dev": {
+      "baseline": {
+        "total": 12,
+        "answerable": 8,
+        "unanswerable": 4,
+        "top1": 3,
+        "top3": 3,
+        "abstained": 8,
+        "falsePositives": 0,
+        "correct": 7,
+        "top1Rate": 0.375,
+        "top3Rate": 0.375,
+        "falsePositiveRate": 0,
+        "accuracy": 0.5833333333333334
+      },
+      "constrained": {
+        "total": 12,
+        "answerable": 8,
+        "unanswerable": 4,
+        "top1": 8,
+        "top3": 8,
+        "abstained": 4,
+        "falsePositives": 0,
+        "correct": 12,
+        "top1Rate": 1,
+        "top3Rate": 1,
+        "falsePositiveRate": 0,
+        "accuracy": 1
+      }
+    },
+    "holdout": {
+      "baseline": {
+        "total": 16,
+        "answerable": 11,
+        "unanswerable": 5,
+        "top1": 6,
+        "top3": 6,
+        "abstained": 8,
+        "falsePositives": 1,
+        "correct": 10,
+        "top1Rate": 0.5454545454545454,
+        "top3Rate": 0.5454545454545454,
+        "falsePositiveRate": 0.2,
+        "accuracy": 0.625
+      },
+      "constrained": {
+        "total": 16,
+        "answerable": 11,
+        "unanswerable": 5,
+        "top1": 10,
+        "top3": 10,
+        "abstained": 4,
+        "falsePositives": 2,
+        "correct": 13,
+        "top1Rate": 0.9090909090909091,
+        "top3Rate": 0.9090909090909091,
+        "falsePositiveRate": 0.4,
+        "accuracy": 0.8125
+      }
+    },
+    "all": {
+      "baseline": {
+        "total": 28,
+        "answerable": 19,
+        "unanswerable": 9,
+        "top1": 9,
+        "top3": 9,
+        "abstained": 16,
+        "falsePositives": 1,
+        "correct": 17,
+        "top1Rate": 0.47368421052631576,
+        "top3Rate": 0.47368421052631576,
+        "falsePositiveRate": 0.1111111111111111,
+        "accuracy": 0.6071428571428571
+      },
+      "constrained": {
+        "total": 28,
+        "answerable": 19,
+        "unanswerable": 9,
+        "top1": 18,
+        "top3": 18,
+        "abstained": 8,
+        "falsePositives": 2,
+        "correct": 25,
+        "top1Rate": 0.9473684210526315,
+        "top3Rate": 0.9473684210526315,
+        "falsePositiveRate": 0.2222222222222222,
+        "accuracy": 0.8928571428571429
+      }
+    }
+  }
+}
